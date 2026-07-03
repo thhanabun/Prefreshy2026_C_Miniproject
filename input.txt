@@ -1,0 +1,8 @@
+Thailand 1200.00
+Japan 1850.50
+Brazil 2100.75
+Germany 1980.25
+France 2015.00
+Argentina 2050.50
+Spain 1925.75
+England 1900.00

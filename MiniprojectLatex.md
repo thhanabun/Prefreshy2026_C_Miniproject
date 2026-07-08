@@ -27,10 +27,11 @@
 \newcommand{\labday}{Pre-freshy 2026}
 \newcommand{\labcourse}{C Programming / Pre-freshy 2026}
 
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
-\newcommand{\RowStrut}{\rule{0pt}{1.55em}}
-\newcommand{\TallRowStrut}{\rule{0pt}{1.85em}}
-\renewcommand{\arraystretch}{1.18}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\RowStrut}{\rule{0pt}{1.25em}}
+\newcommand{\TallRowStrut}{\rule{0pt}{1.35em}}
+\renewcommand{\arraystretch}{1.28}
 \setlength{\tabcolsep}{7pt}
 
 \XeTeXlinebreaklocale "th"
@@ -103,11 +104,11 @@
 โปรเจกต์นี้มีไฟล์ตั้งต้นให้ 2 ไฟล์ คือ \texttt{template.c} และ \texttt{input.txt}
 
 \begin{center}
-\begin{tabularx}{0.92\linewidth}{|>{\ttfamily}L{0.22\linewidth}|X|}
+\begin{tabularx}{0.92\linewidth}{|>{\ttfamily}L{0.22\linewidth}|Y|}
 \hline
-template.c & \RowStrut มี main program, \texttt{struct}, และโครง function \\
+template.c & มี main program, \texttt{struct}, และโครง function \\
 \hline
-input.txt & \RowStrut ข้อมูลทีมเริ่มต้นที่โปรแกรมใช้โหลดเข้า array \\
+input.txt & ข้อมูลทีมเริ่มต้นที่โปรแกรมใช้โหลดเข้า array \\
 \hline
 \end{tabularx}
 \end{center}
@@ -126,41 +127,41 @@ typedef struct {
 \end{lstlisting}
 
 \begin{center}
-\begin{tabularx}{0.92\linewidth}{|>{\ttfamily}L{0.22\linewidth}|X|}
+\begin{tabularx}{0.92\linewidth}{|>{\ttfamily}L{0.22\linewidth}|Y|}
 \hline
-name & \TallRowStrut ชื่อทีม \\
+name & ชื่อทีม \\
 \hline
-points & \TallRowStrut คะแนน ranking ปัจจุบัน \\
+points & คะแนน ranking ปัจจุบัน \\
 \hline
-win & \TallRowStrut จำนวนครั้งที่ชนะ \\
+win & จำนวนครั้งที่ชนะ \\
 \hline
-lose & \TallRowStrut จำนวนครั้งที่แพ้ \\
+lose & จำนวนครั้งที่แพ้ \\
 \hline
-draw & \TallRowStrut จำนวนครั้งที่เสมอ \\
+draw & จำนวนครั้งที่เสมอ \\
 \hline
-goaldiff & \TallRowStrut ผลต่างประตูรวม หรือ goal difference \\
+goaldiff & ผลต่างประตูรวม หรือ goal difference \\
 \hline
 \end{tabularx}
 \end{center}
 
 \section{input.txt}
 
-ไฟล์ \texttt{input.txt} เก็บข้อมูลทีมเริ่มต้น โดยหนึ่งบรรทัดแทนหนึ่งทีม
+ไฟล์ \texttt{input.txt} เก็บข้อมูลทีมเริ่มต้นแบบ comma-separated โดยหนึ่งบรรทัดแทนหนึ่งทีม
 
 \begin{lstlisting}
-teamName points
+teamName,points,wins,loses,draws,GD
 \end{lstlisting}
 
 ตัวอย่างข้อมูล
 
 \begin{lstlisting}
-Thailand 1200.00
-Japan 1850.50
-Brazil 2100.75
+Thailand,1200.00,0,0,0,0
+Japan,1850.50,0,0,0,0
+Brazil,2100.75,0,0,0,0
 \end{lstlisting}
 
-จากข้อมูลนี้ โปรแกรมจะอ่านชื่อทีมเข้า field \texttt{name} และอ่านคะแนนเริ่มต้นเข้า field \texttt{points}
-ส่วน \texttt{win}, \texttt{lose}, \texttt{draw}, และ \texttt{goaldiff} จะถูกตั้งค่าเริ่มต้นเป็น 0 ในโปรแกรม
+จากข้อมูลนี้ โปรแกรมจะอ่าน \texttt{teamName} เข้า field \texttt{name}, อ่าน \texttt{points} เข้า field \texttt{points}
+และอ่าน \texttt{wins}, \texttt{loses}, \texttt{draws}, \texttt{GD} เข้า \texttt{win}, \texttt{lose}, \texttt{draw}, \texttt{goaldiff} ตามลำดับ
 
 \newpage
 
@@ -171,13 +172,13 @@ int readTable(team teams[], char filename[]);
 \end{lstlisting}
 
 \begin{center}
-\begin{tabularx}{0.92\linewidth}{|L{0.20\linewidth}|X|}
+\begin{tabularx}{0.92\linewidth}{|L{0.20\linewidth}|Y|}
 \hline
-รับอะไร & \TallRowStrut \texttt{teams[]} คือ array สำหรับเก็บข้อมูลทีม และ \texttt{filename} คือชื่อไฟล์ที่จะอ่าน \\
+รับอะไร & \texttt{teams[]} คือ array สำหรับเก็บข้อมูลทีม และ \texttt{filename} คือชื่อไฟล์ที่จะอ่าน \\
 \hline
-ทำงานยังไง & \TallRowStrut อ่าน \texttt{name} และ \texttt{points} จากไฟล์ แล้วกำหนดค่าเริ่มต้นของ \texttt{win}, \texttt{lose}, \texttt{draw}, และ \texttt{goaldiff} เป็น 0 \\
+ทำงานยังไง & อ่านข้อมูลจากไฟล์รูปแบบ \texttt{name, points, win, lose, draw, goaldiff} โดยใช้ comma คั่นแต่ละ field \\
 \hline
-ได้อะไร & \TallRowStrut ได้ array \texttt{teams[]} ที่มีข้อมูลทีมเริ่มต้น และ return ค่า \texttt{teamCount} ซึ่งคือจำนวนทีมที่อ่านได้ \\
+ได้อะไร & ได้ array \texttt{teams[]} ที่มีข้อมูลทีมครบทุก field และ return ค่า \texttt{teamCount} ซึ่งคือจำนวนทีมที่อ่านได้ \\
 \hline
 \end{tabularx}
 \end{center}

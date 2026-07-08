@@ -33,12 +33,14 @@ int readTable(team teams[], char filename[]) {
     }
 
     while (teamCount < MAX_TEAMS &&
-           fscanf(fp, "%99s %f", teams[teamCount].name, &teams[teamCount].points) == 2) {
-        teams[teamCount].win = 0;
-        teams[teamCount].lose = 0;
-        teams[teamCount].draw = 0;
-        teams[teamCount].goaldiff = 0;
-
+           fscanf(fp,
+                  " %99[^,], %f, %d, %d, %d, %d",
+                  teams[teamCount].name,
+                  &teams[teamCount].points,
+                  &teams[teamCount].win,
+                  &teams[teamCount].lose,
+                  &teams[teamCount].draw,
+                  &teams[teamCount].goaldiff) == 6) {
         teamCount++;
     }
 

@@ -1,6 +1,15 @@
 \documentclass[12pt,a4paper]{article}
+\setlength{\headheight}{24pt}
 
-\usepackage[a4paper,top=2.5cm,bottom=2.6cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage[
+  a4paper,
+  bindingoffset=0.2in,
+  left=0.9in,
+  right=0.9in,
+  top=0.9in,
+  bottom=1in,
+  footskip=38pt
+]{geometry}
 \usepackage{fontspec}
 \usepackage{amsmath}
 \usepackage{xcolor}
@@ -9,21 +18,34 @@
 \usepackage{booktabs}
 \usepackage{fancyhdr}
 \usepackage{lastpage}
+\usepackage{graphicx}
 \usepackage{listings}
 \usepackage{enumitem}
 \usepackage{titlesec}
 
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-\newcommand{\RowStrut}{\rule[-0.45em]{0pt}{1.7em}}
-\newcommand{\TallRowStrut}{\rule[-0.65em]{0pt}{2.15em}}
-\renewcommand{\arraystretch}{1.0}
+\newcommand{\labtitle}{Mini Project: Ranking System}
+\newcommand{\labday}{Pre-freshy 2026}
+\newcommand{\labcourse}{C Programming / Pre-freshy 2026}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcommand{\RowStrut}{\rule{0pt}{1.55em}}
+\newcommand{\TallRowStrut}{\rule{0pt}{1.85em}}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{7pt}
+
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 2pt minus 1pt
 
 \setmainfont[
+  Mapping=tex-text,
+  Scale=1.00,
   Path=fonts/,
   UprightFont=Sarabun-Regular.ttf,
   BoldFont=Sarabun-Bold.ttf
 ]{Sarabun}
 \setsansfont[
+  Mapping=tex-text,
+  Scale=1.00,
   Path=fonts/,
   UprightFont=Sarabun-Regular.ttf,
   BoldFont=Sarabun-Bold.ttf
@@ -35,10 +57,10 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\small Mini Project: Ranking System}
-\rhead{\small หน้า \thepage\ | \pageref{LastPage}}
-\lfoot{\small C Programming / Pre-freshy 2026}
-\rfoot{\small Ranking System Mini Project}
+\fancyhead[L]{\labtitle}
+\fancyhead[R]{หน้าที่ | \thepage}
+\fancyfoot[L]{\raisebox{3ex}{\labcourse}}
+\fancyfoot[R]{\includegraphics[trim={0.4cm 0.4cm 0.4cm 0.4cm},clip,width=0.10\textwidth]{example/example/kmutt_logo.png}}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
 
@@ -47,19 +69,19 @@
   {}
   {0pt}
   {}
-\titlespacing*{\section}{0pt}{1.0em}{0.45em}
+\titlespacing*{\section}{0pt}{0.65em}{0.28em}
 
-\setlist[itemize]{leftmargin=2.0em,labelsep=0.65em,itemsep=0.18em,topsep=0.25em,parsep=0pt}
-\setlist[enumerate]{leftmargin=2.4em,labelsep=0.75em,itemsep=0.35em,topsep=0.25em,parsep=0pt,widest=4}
+\setlist[itemize]{leftmargin=2.0em,labelsep=0.65em,itemsep=0.22em,topsep=0.20em,parsep=0pt}
+\setlist[enumerate]{leftmargin=2.4em,labelsep=0.75em,itemsep=0.18em,topsep=0.12em,parsep=0pt,widest=4}
 \setlength{\parindent}{1.5em}
-\setlength{\parskip}{0.35em}
+\setlength{\parskip}{0.20em}
 \setlength{\emergencystretch}{3em}
 \hbadness=10000
 \sloppy
 
 \lstdefinestyle{plaincode}{
   backgroundcolor=\color{codebg},
-  basicstyle=\ttfamily\small,
+  basicstyle=\ttfamily\footnotesize,
   frame=single,
   rulecolor=\color{rulegray},
   breaklines=true,
@@ -71,10 +93,10 @@
 
 \begin{document}
 
-\begin{center}
-  {\LARGE\bfseries Mini Project: Ranking System}\\[0.35em]
-  {\large Team Ranking with C}
-\end{center}
+\noindent
+{\huge\bfseries \labtitle}\\[5mm]
+{\Large\bfseries Team Ranking with C}\\[2mm]
+{\Large\bfseries \labday}
 
 \section{ไฟล์ที่มีให้}
 
@@ -235,5 +257,83 @@ Japan & 1850.50 & 0 & 0 & 0 & 0 \\
   \item ทีมเดียวกันถูกนำมาแข่งกันเอง
   \item ตารางทีมเต็ม หรือไม่มีทีมอยู่ในตาราง
 \end{itemize}
+
+\newpage
+\begingroup
+\small
+\setlength{\parskip}{0.15em}
+\setlist[itemize]{leftmargin=1.8em,itemsep=0.05em,topsep=0.15em,parsep=0pt}
+\lstset{basicstyle=\ttfamily\footnotesize}
+
+\section{Struct คืออะไร และใช้งานยังไง}
+
+\texttt{struct} ในภาษา C คือชนิดข้อมูลที่รวมข้อมูลหลายอย่างไว้ในก้อนเดียวกัน
+เหมาะกับข้อมูลที่เป็นของสิ่งเดียวกัน เช่น หนึ่งทีมมีชื่อทีม คะแนน สถิติชนะ แพ้ เสมอ และ goal difference
+ถ้าแยกเป็นตัวแปรหลายชุด code จะดูยาก แต่ถ้าใช้ \texttt{struct} เราจะมองข้อมูลหนึ่งทีมเป็น ``หนึ่งก้อน'' ได้ชัดเจน
+
+\begin{lstlisting}[language=C]
+typedef struct {
+    char name[100];
+    float points;
+    int win;
+    int lose;
+    int draw;
+    int goaldiff;
+} team;
+\end{lstlisting}
+
+คำว่า \texttt{typedef} ทำให้เราใช้ชื่อ \texttt{team} เป็นชนิดข้อมูลได้เลย เช่น
+
+\begin{lstlisting}[language=C]
+team thailand;
+\end{lstlisting}
+
+การ access field ข้างใน \texttt{struct} ใช้เครื่องหมายจุด \texttt{.}
+รูปแบบคือ \texttt{variable.field}
+
+\begin{lstlisting}[language=C]
+strcpy(thailand.name, "Thailand");
+thailand.points = 1200.00;
+thailand.win = 0;
+thailand.lose = 0;
+thailand.draw = 0;
+thailand.goaldiff = 0;
+\end{lstlisting}
+
+เช่น \texttt{thailand.points} คือคะแนนของ \texttt{thailand}
+และ \texttt{thailand.win} คือจำนวนครั้งที่ทีมนี้ชนะ
+ให้น้องจำง่าย ๆ ว่า จุด \texttt{.} แปลว่า ``เข้าไปหยิบช่องข้อมูลของตัวนี้''
+
+ถ้ามีหลายทีม ให้ใช้ array ของ \texttt{team}
+
+\begin{lstlisting}[language=C]
+team teams[100];
+\end{lstlisting}
+
+\texttt{teams[0]} คือทีมตัวที่ 1, \texttt{teams[1]} คือทีมตัวที่ 2
+และแต่ละช่องใน array ก็เป็น \texttt{struct team} หนึ่งตัว ดังนั้นจึง access field ได้แบบนี้
+
+\begin{lstlisting}[language=C]
+strcpy(teams[0].name, "Thailand");
+teams[0].points = 1200.00;
+
+strcpy(teams[1].name, "Japan");
+teams[1].points = 1850.50;
+\end{lstlisting}
+
+อ่านจากซ้ายไปขวาได้ว่า \texttt{teams[0].points} คือ ``คะแนนของทีมที่อยู่ index 0''
+และ \texttt{teams[i].goaldiff} คือ ``goal difference ของทีมที่อยู่ index i''
+
+\begin{itemize}
+  \item ข้อมูลของทีมหนึ่งทีมอยู่รวมกัน ไม่กระจัดกระจายเป็นหลายตัวแปร
+  \item ส่งข้อมูลเข้า function ได้ง่าย เช่นส่ง \texttt{teams[]} เข้า \texttt{printTable}
+  \item เวลา loop ผ่าน array เราจัดการทีมทีละทีมด้วย \texttt{teams[i]}
+  \item code อ่านง่าย เพราะ field บอกความหมายชัด เช่น \texttt{points}, \texttt{win}, \texttt{goaldiff}
+\end{itemize}
+
+สรุปคือ \texttt{struct} ใช้อธิบายว่า ``หนึ่งทีมมีข้อมูลอะไรบ้าง''
+ส่วน array ของ \texttt{struct} ใช้เก็บ ``ทีมหลายทีม'' ไว้ใน ranking table เดียวกัน
+
+\endgroup
 
 \end{document}
